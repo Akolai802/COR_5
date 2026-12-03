@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Цифрлық сауаттылық · Квиз</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#2D0E5E;--c0:#E21B3C;--c1:#1368CE;--c2:#D89E00;--c3:#26890C;--gold:#FFC83D}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:'Noto Sans',sans-serif}
+#app{min-height:100vh;padding:20px;display:flex;flex-direction:column;gap:18px;max-width:1280px;margin:auto}
+h1,h2,h3,.b{font-family:Montserrat,sans-serif;margin:0}h1{font-size:clamp(28px,5vw,56px)}h2{font-size:clamp(22px,3.4vw,40px)}
+.tag{color:var(--gold);font-weight:700;letter-spacing:2px}
+.btn{font:800 22px Montserrat,sans-serif;padding:16px 34px;border:0;border-radius:14px;background:var(--gold);color:#2D0E5E;cursor:pointer;align-self:flex-start}.btn:disabled{opacity:.4}
+input{font:700 24px 'Noto Sans';padding:16px;border-radius:12px;border:0;width:100%;color:#2D0E5E}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}.grow{flex:1;min-width:260px;display:flex;flex-direction:column;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{background:#fff;color:#2D0E5E;font-weight:700;padding:10px 18px;border-radius:30px;font-size:20px;animation:pop .4s both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{border:0;color:#fff;font:700 clamp(18px,2.6vw,30px) 'Noto Sans';padding:clamp(18px,3vw,38px);border-radius:14px;text-align:left;display:flex;gap:14px;align-items:center;cursor:pointer;justify-content:space-between}
+.opt.dim{opacity:.25}.opt.ok{outline:6px solid #fff}
+.q{font:800 clamp(24px,3.6vw,46px) Montserrat,sans-serif;line-height:1.25;background:#fff;color:#2D0E5E;padding:24px 28px;border-radius:16px}
+.bar{height:16px;background:#ffffff33;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:100%}
+.lb{display:flex;flex-direction:column;gap:12px}.lr{display:flex;justify-content:space-between;background:#ffffff1f;border-radius:12px;padding:14px 22px;font:700 clamp(18px,2.6vw,30px) 'Noto Sans';animation:pop .5s both}
+.lr.me{background:var(--gold);color:#2D0E5E}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:16px;min-height:380px}
+.col{width:30%;max-width:300px;border-radius:14px 14px 0 0;text-align:center;padding:16px 8px;font:800 clamp(18px,2.6vw,30px) Montserrat,sans-serif;animation:rise 1s both}
+.col small{display:block;font:700 18px 'Noto Sans'}
+@keyframes rise{from{transform:translateY(120px);opacity:0}}
+.big{font:800 clamp(80px,18vw,180px) Montserrat,sans-serif;text-align:center}
+.mid{align-items:center;text-align:center}
+</style></head><body><div id="app"></div>
+<script>
+var Q=[
+["Компьютердің «миы» деп нені атайды?",["Процессор","Монитор","Тінтуір","Пернетақта"],0],
+["Қайсысы браузер болып табылады?",["Word","Chrome","Excel","Paint"],1],
+[".docx кеңейтімді файл қай бағдарламада ашылады?",["Paint","Excel","Word","Zoom"],2],
+["Wi-Fi не үшін қажет?",["Баспаға шығару","Дыбыс жазу","Суретке түсіру","Сымсыз интернетке қосылу"],3],
+["Ctrl + C пернелер тіркесімі не істейді?",["Көшіреді","Қояды","Қиып алады","Сақтайды"],0],
+["Қайсысы күшті пароль?",["12345678","Kz#7vP!q92","password","qwerty"],1],
+["Бұлттық сақтауышқа мысал қайсысы?",["Калькулятор","Блокнот","Google Drive","Paint"],2],
+["Қайсысы іздеу жүйесі?",["Photoshop","Excel","Zoom","Google"],3],
+["Қайсысы видеоконференция платформасы?",["Zoom","Word","Excel","Access"],0],
+["Электрондық поштада «@» белгісі нені ажыратады?",["Файл атауы мен түрін","Пайдаланушы атын және сервер атауын","Тақырып пен мәтінді","Жіберуші мен алушыны"],1],
+["Фишинг дегеніміз не?",["Жедел интернет","Файлды қысу","Жалған хат немесе сайт арқылы құпия деректі алдап алу","Бағдарламаны жаңарту"],2],
+["HTTPS ішіндегі «S» әрпі нені білдіреді?",["Secure — қауіпсіз","Speed — жылдам","Server — сервер","Search — іздеу"],0],
+["Екі факторлы аутентификация дегеніміз не?",["Екі құрылғыда жұмыс істеу","Екі пароль жазу","Парольден бөлек қосымша растау коды","Екі браузер қолдану"],2],
+["Дереккөздің сенімділігін қалай тексереміз?",["Басқа дереккөздермен салыстырамыз","Ең жоғары шыққан сілтемеге сенеміз","Көп лайк жиған жазбаға сенеміз","Тексермейміз"],0],
+["Плагиат дегеніміз не?",["Мәтінді аудару","Біреудің жұмысын авторын көрсетпей өзінікі деп беру","Дереккөзге сілтеме жасау","Мәтінді тексеру"],1],
+["Excel-де A1:A5 ұяшықтарының қосындысын қай формула есептейді?",["=MAX(A1:A5)","=COUNT(A1:A5)","=AVG(A1:A5)","=SUM(A1:A5)"],3],
+["Cookies файлдары дегеніміз не?",["Вирус түрі","Сайт сақтайтын пайдаланушы туралы шағын деректер","Антивирус","Сурет форматы"],1],
+["Резервтік көшірме не үшін қажет?",["Файлды жасыру үшін","Интернетті жылдамдату үшін","Деректер жоғалса, қалпына келтіру үшін","Жадты толтыру үшін"],2],
+["Wikipedia ақпаратына қатысты дұрыс әрекет қайсысы?",["Басқа дереккөзбен тексеру","Толық сенім білдіру","Тексермей көшіру","Ешқашан оқымау"],0],
+["Фейк жаңалықты анықтаудың тиімді тәсілі қайсысы?",["Хабарды барлық адамға жіберу","Тақырыбына қарап сену","Дереккөзді, күнін тексеріп, суретті кері іздеу","Түсініктеменің санына қарау"],2],
+["Дипфейк дегеніміз не?",["Жасанды интеллект жасаған жалған бейне немесе дыбыс","Интернет жылдамдығы","Жедел хабар алмасу","Сурет редакторы"],0],
+["Қайсысы алаяқтық хаттың белгісі?",["Белгілі әріптестен күтілген хат","Асығыс талап және күмәнді сілтеме","Ресми сайттың мекенжайы","Дұрыс жазылған мәтін"],1],
+["Көпшілік Wi-Fi желісінде не істемеу керек?",["Жаңалық оқу","Қала картасын ашу","Банк деректерін енгізу","Музыка тыңдау"],2],
+["VPN-нің негізгі қызметі қандай?",["Интернеттің жылдамдығын арттыру","Байланысты шифрлап қорғау","Жарнаманы көбейту","Файл өлшемін кішірейту"],1],
+["Цифрлық із дегеніміз не?",["Пернетақтаның ізі","Жоғалған файлдар","Интернетте қалдырған барлық деректеріміз","Құрылғы нөмірі"],2],
+["Жасанды интеллект берген жауапқа қатысты қандай әрекет дұрыс?",["Дереккөзбен салыстырып тексеру","Тексермей қабылдау","Бәрін жалған деп санау","Көшіріп беру"],0],
+["Creative Commons лицензиясы нені білдіреді?",["Жұмысты сатуға тыйым салады","Жұмыстың авторлық құқығын жояды","Авторлық жұмысты белгілі шарттармен пайдалануға рұқсат береді","Тек банкке арналған"],2],
+["Кибербуллингке тап болсаң, ең алдымен не істеу керек?",["Жауап ретінде қорлау","Дәлелді сақтап, сенімді адамға айту","Ешкімге айтпау","Аккаунтты қалдырып кету"],1],
+["ЦОР таңдағанда басты өлшем қайсысы?",["Ең әдемі түсі","Ең қымбат болуы","Оқу мақсатына сәйкестігі, сенімділігі, қолжетімділігі","Көлемінің үлкендігі"],2]];
+var STG=["1-кезең · Бастапқы деңгей","2-кезең · Орта деңгей","3-кезең · Жоғары деңгей"],COL=["var(--c0)","var(--c1)","var(--c2)","var(--c3)"],SH=["▲","◆","●","■"],DUR=20;
+var R=new URLSearchParams(location.search).get("r"),isHost=!R,S={p:"lobby",qi:0},t0=Date.now(),PL={},peer=null,conn=null,ready=false,err="",qrEl=null,hid="",my={n:"",a:Array(30).fill(-1),you:null,top:[],cor:0},app=document.getElementById("app");
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function pl(){return Object.keys(PL).map(function(k){var p=PL[k],s=0,m=0;for(var i=0;i<30;i++)if(p.a[i]===Q[i][2]){s++;m+=p.t[i]||0}return{id:k,n:p.n,s:s,m:m,a:p.a}}).sort(function(x,y){return y.s-x.s||x.m-y.m})}
+function push(){var P=pl(),top=P.slice(0,10).map(function(p){return{n:p.n,s:p.s}});P.forEach(function(p,i){var o=PL[p.id];if(o.conn.open)o.conn.send({st:S,top:top,cor:Q[S.qi][2],you:{rank:i+1,s:p.s,n:p.n,ok:p.a[S.qi]===Q[S.qi][2]}})})}
+function setS(p,qi){S={p:p,qi:qi};t0=Date.now();push();render()}
+function lbRows(list,n){var w=h("div","lb");list.slice(0,n).forEach(function(p,i){var r=h("div","lr"+(p.me?" me":""));r.style.animationDelay=i*.08+"s";r.append(h("span","",(i+1)+". "+p.n),h("span","",p.s*100+" ұпай"));w.append(r)});return w}
+function optsView(q,rv,cnt,click,mine){var g=h("div","opts");q[1].forEach(function(o,i){var b=h(click?"button":"div","opt"+(rv&&i!==q[2]?" dim":"")+(rv&&i===q[2]?" ok":""));b.style.background=COL[i];b.append(h("span","",SH[i]+"  "+o));if(cnt)b.append(h("span","b",cnt[i]));if(click)b.onclick=function(){click(i)};if(mine===i)b.style.outline="6px solid #fff";g.append(b)});return g}
+function hostView(){var P=pl(),q=Q[S.qi];
+if(S.p==="lobby"){app.append(h("div","tag","ЦИФРЛЫҚ САУАТТЫЛЫҚ · 3 КЕЗЕҢ · 30 СҰРАҚ"),h("h1","","Ойынға қосыл!"));var r=h("div","row"),l=h("div","grow");if(!qrEl){qrEl=h("div");qrEl.style.cssText="background:#fff;padding:14px;border-radius:14px;align-self:flex-start";try{new QRCode(qrEl,{text:joinUrl(),width:240,height:240})}catch(e){}}
+l.append(qrEl,h("div","","QR кодты сканерлеңіз және атыңызды жазыңыз"));var rg=h("div","grow");rg.append(h("h2","","Қатысушылар: "+P.length));var c=h("div","chips");P.forEach(function(p){c.append(h("span","chip",p.n))});rg.append(c);var b=h("button","btn","Ойынды бастау ▶");b.disabled=!P.length;b.onclick=function(){setS("q",0)};rg.append(b);r.append(l,rg);app.append(r)}
+else if(S.p==="q"||S.p==="rv"){var rv=S.p==="rv",cnt=[0,0,0,0],an=0;P.forEach(function(p){var v=p.a[S.qi];if(v>=0){cnt[v]++;an++}});
+app.append(h("div","tag",STG[Math.floor(S.qi/10)]+" · Сұрақ "+(S.qi%10+1)+"/10  ·  Жауап берді: "+an+"/"+P.length),h("div","q",q[0]));var bar=h("div","bar");bar.innerHTML="<i id=tb></i>";app.append(bar,optsView(q,rv,rv?cnt:null));if(rv){var b=h("button","btn",S.qi%10===9&&S.qi<29?"Кезең нәтижесі ▶":S.qi===29?"Марапаттау ▶":"Келесі сұрақ ▶");b.onclick=function(){S.qi%10===9&&S.qi<29?setS("stage",S.qi):S.qi===29?setS("pod",29):setS("q",S.qi+1)};app.append(b)}}
+else if(S.p==="stage"){app.append(h("div","tag",STG[Math.floor(S.qi/10)]+" аяқталды"),h("h1","","Көшбасшылар"),lbRows(P,5));var b=h("button","btn",(Math.floor(S.qi/10)+2)+"-кезеңді бастау ▶");b.onclick=function(){setS("q",S.qi+1)};app.append(b)}
+else if(S.p==="pod"){app.append(h("div","tag mid","МАРАПАТТАУ"),h("h1","mid","ТОП 3 🏆"));var d=h("div","pod"),cl=["#C0C0C0","#FFC83D","#CD7F32"],ht=[260,340,200],ord=[1,0,2];ord.forEach(function(i){var p=P[i];if(!p)return;var c=h("div","col");c.style.cssText="background:"+cl[i]+";color:#2D0E5E;height:"+ht[i]+"px;animation-delay:"+[1,2.2,0][i]+"s";c.append(h("div","",["🥈","🥇","🥉"][i]),h("div","",p.n),h("small","",p.s*100+" ұпай · "+p.s+"/30"));d.append(c)});app.append(d);var b=h("button","btn","ТОП 10 ▶");b.onclick=function(){setS("top",29)};app.append(b)}
+else{app.append(h("h1","","ТОП 10"),lbRows(P,10))}}
+function playerView(){var y=my.you,rank=y?y.rank:0,s=y?y.s:0;
+if(!my.n){app.append(h("h1","","Квизге қосылу"),h("div","","Атыңызды жазыңыз"));var i=h("input");i.maxLength=20;i.placeholder="Аты-жөніңіз";var b=h("button","btn","Кіру");b.onclick=function(){var v=i.value.trim();if(!v)return;my.n=v;conn.send({t:"join",n:v});render()};app.append(i,b);return}
+if(S.p==="lobby")app.append(h("h1","mid","Сәлем, "+my.n+"! 👋"),h("h2","mid","Ойын басталуын күтіңіз…"));
+else if(S.p==="q"){var q=Q[S.qi],a=my.a[S.qi];app.append(h("div","tag",STG[Math.floor(S.qi/10)]+" · "+(S.qi%10+1)+"/10"),h("div","q",q[0]));if(a>=0)app.append(h("h2","mid","Жауап қабылданды ✔"));app.append(optsView(q,false,null,a<0?function(i){my.a[S.qi]=i;conn.send({t:"ans",qi:S.qi,c:i});render()}:null,a));var bar=h("div","bar");bar.innerHTML="<i id=tb></i>";app.append(bar)}
+else if(S.p==="rv"){var ok=y&&y.ok;app.append(h("div","big",ok?"✅":"❌"),h("h2","mid",ok?"Дұрыс!":"Қате. Дұрысы: "+Q[S.qi][1][my.cor]),h("h2","mid","Ұпайыңыз: "+s*100))}
+else app.append(h("div","tag mid",S.p==="top"?"ҚОРЫТЫНДЫ":"НӘТИЖЕ"),h("div","big",rank?rank+"-орын":"—"),h("h2","mid",s*100+" ұпай · "+s+"/30 дұрыс"),lbRows(my.top.map(function(p){return{n:p.n,s:p.s,me:y&&p.n===y.n}}),S.p==="stage"?3:10))}
+function joinUrl(){return location.origin+location.pathname+"?r="+hid}
+function render(){app.innerHTML="";if(!ready){app.append(h("h1","",err?"Қосыла алмады":"Қосылу…"),h("div","",err?"Интернетті тексеріп, бетті қайта ашыңыз. ("+err+")":"Күте тұрыңыз"));return}isHost?hostView():playerView()}
+setInterval(function(){var tb=document.getElementById("tb");if(S.p!=="q")return;var el=Date.now()-t0;if(tb)tb.style.width=Math.max(0,100-el/DUR/10)+"%";if(isHost){var P=pl();if(el>=DUR*1000||(P.length&&P.every(function(p){return p.a[S.qi]>=0})))setS("rv",S.qi)}},250);
+function startHost(){hid="dq"+Math.random().toString(36).slice(2,8);peer=new Peer(hid);peer.on("open",function(){ready=true;render()});
+peer.on("error",function(e){if(e.type==="unavailable-id"){startHost();return}err=e.type;render()});
+peer.on("connection",function(c){c.on("data",function(d){if(d.t==="join"){PL[c.peer]={n:String(d.n).slice(0,20),a:Array(30).fill(-1),t:Array(30).fill(0),conn:c};push();render()}else if(d.t==="ans"&&PL[c.peer]&&S.p==="q"&&d.qi===S.qi&&PL[c.peer].a[d.qi]<0&&d.c>=0&&d.c<4){PL[c.peer].a[d.qi]=d.c;PL[c.peer].t[d.qi]=Math.min(Date.now()-t0,DUR*1000);render()}});c.on("close",function(){if(S.p==="lobby"){delete PL[c.peer];render()}})})}
+function startPlayer(){peer=new Peer();peer.on("error",function(e){err=e.type;ready=false;render()});peer.on("open",function(){conn=peer.connect(R,{reliable:true});conn.on("open",function(){ready=true;render()});conn.on("data",function(d){if(d.st.p!==S.p||d.st.qi!==S.qi)t0=Date.now();S=d.st;my.you=d.you;my.top=d.top;my.cor=d.cor;render()});conn.on("close",function(){ready=false;err="үзілді";render()})})}
+render();isHost?startHost():startPlayer();
+</script></body></html>
